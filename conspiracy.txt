@@ -1,0 +1,4 @@
+I'm convinced management is hiding things from me.
+They know I'm onto them so they disable my access to their tracking file, or so they think!
+I've put myself a backdoor in there, all of the data is plenty readable now if you know how to find it
+I'm sure they are hiding more stuff from us in another file as well, but I haven't found it yet...

